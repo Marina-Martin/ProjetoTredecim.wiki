@@ -9,3 +9,4 @@ O projeto de software presente nesse repositório trata de uma empresa que forne
 Desenvolvedora IOS na Apple Developer Academy | Mackenzie e estudante de ciências da computação no Mackenzie. Interessada em programção C++, C# e produção de jogos.
 
 **Pedro Marin**
+Estudante de Ciência da Computação na Universidade Presbiteriana Mackenzie, qualificado em redes e segurança cibernética pela cisco e em busca de um estagio nesta área
