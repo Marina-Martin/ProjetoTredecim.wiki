@@ -74,7 +74,7 @@ Nosso sistema possui os seguintes atores:
     4. Instituição Financeira reembolsa o valor do pedido ao cliente;
 - **Fluxo Alternativo:** O pedido já foi montado e não pode ser cancelado
     - O consultor não cancela o pedido e informa o cliente;
-- **Pós-condição:** O pedido é cancelado e a compra estornada.
+- **Pós-condição:** O pedido é cancelado e a compra estornada, se possível.
 - **Regras de Negócio:** (RN02) Não podem ocorrer alterações no pedido após o início da montagem.
 
 ### Consultor
