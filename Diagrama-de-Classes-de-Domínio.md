@@ -1,0 +1,1 @@
+aqui entrarão as classes de domínio
