@@ -32,7 +32,25 @@ Nosso sistema possui os seguintes atores:
     4. Verifica informações e inicia o processo de um pedido.
 - **Pós-condições:** O pedido é aberto e enviado para o Consultor.
 
-**2. Acompanhar Pedido (CSU01)**
+**2. Aprovar e Contratar (CSU01)**
+
+- **Sumário →** O usuário deve aprovar o orçamento enviado pelo Consultor e assinar o contrato digital.
+- **Ator primário →** Cliente
+- **Ator secundário →** Consultor
+- ********************************Ator terciário →******************************** Instituição Financeira
+- **Pré-condições:**
+    - O Consultor precisa ter enviado um orçamento para o Cliente;
+- **Fluxo Principal:**
+    1. O cliente deve ler o orçamento enviado pelo Consultor;
+    2. O cliente aprova o orçamento no sistema;
+    3. O sistema gera um contrato com os combinados do orçamento e os dados do cliente;
+    4. O cliente assina digitalmente o contrato.
+    5. Um link para pagamento de um sinal, gerado pela Instituição Financeira, é enviado ao cliente. 
+- **Fluxo Alternativo 2:** Cliente recusou a proposta
+    1. O pedido volta para a etapa de Propor Orçamento.
+- **Pós-condição:** . O cliente efetua o pagamento da entrada do PC.
+
+**3. Acompanhar Pedido (CSU02)**
 
 - **Sumário →** O usuário acessa o sistema para acompanhar o andamento do pedido.
 - **Ator Primário →** Cliente
@@ -45,7 +63,7 @@ Nosso sistema possui os seguintes atores:
     3. Acompanhar o andamento do pedido. Visualizando a situação e código de rastreio quando disponível.
 - **Pós-condições:** O sistema mostra o status do pedido selecionado.
 
-**3. Alterar Pedido (CSU02)**
+**4. Alterar Pedido (CSU03)**
 
 - **Sumário →** Alteração do pedido, por parte do cliente
 - **Ator Primário →** Cliente
@@ -58,7 +76,7 @@ Nosso sistema possui os seguintes atores:
 - **Pós-condições:** O pedido alterado é enviado ao Consultor.
 - **Regras de Negócio:** (RN01) Não podem ocorrer alterações nas especificações do pedido após o pagamento.
 
-**4. Cancelar o Pedido (CSU03)**
+**5. Cancelar o Pedido (CSU04)**
 
 - **Sumário →** O cliente cancela o pedido feito
 - **Ator primário →** Cliente
@@ -74,33 +92,39 @@ Nosso sistema possui os seguintes atores:
     4. Instituição Financeira reembolsa o valor do pedido ao cliente;
 - **Fluxo Alternativo:** O pedido já foi montado e não pode ser cancelado
     - O consultor não cancela o pedido e informa o cliente;
-- **Pós-condição:** O pedido é cancelado e a compra estornada, se possível.
+- **Pós-condição:** O pedido é cancelado e a compra estornada.
 - **Regras de Negócio:** (RN02) Não podem ocorrer alterações no pedido após o início da montagem.
+
+**6. Confirmar Entrega (CSU05)**
+
+- **Sumário →** Ao receber o PC da transportadora, o entregador fará o cliente assinar um Termo de Recebimento. Esse Termo é enviado pela Transportadora ao Sistema.
+- **Ator primário →** Cliente
+- **Ator secundário →** Transportadora
+- **Pré-condições:**
+    - O pedido precisa ter saído para entrega pela Transportadora.
+- **Fluxo Principal:**
+    1. Pedido é entregue;
+    2. Cliente assina Termo de Recebimento;
+    3. Entregador faz Cliente assinar o termo;
+    4. Entregador (Representante Transportadora) envia termo via sistema. 
+- **Pós-condição:** O recebimento do produto é confirmado.
 
 ### Consultor
 
-**1. Propor Orçamento (CSU04)**
+**1. Propor Orçamento (CSU06)**
 
-- **Sumário →** O Consultor envia uma proposta de produto ao cliente, que deve aprovar, requisitar mudanças, ou cancelar o pedido
+- **Sumário →** O Consultor envia uma proposta de produto ao cliente
 - **Ator primário →** Consultor
 - **Ator secundário →** Cliente
-- ********************Ator terciário →******************** Instituição Financeira
 - **Pré-condições:**
     - O pedido está aberto;
     - O formulário de necessidades do cliente foi preenchido.
 - **Fluxo Principal:**
     1. Consultor elabora um projeto e faz um orçamento;
     2. Envia orçamento ao cliente;
-    3. Cliente aprova.
-- **********Fluxo Alternativo 2:********** O cliente recusou o orçamento inicial, mas não desistiu do pedido
-    1. O cliente informa as mudanças que gostaria ou os pontos que não o agradou;
-    2. O consultor recebe o feedback e elabora outro orçamento;
-- **Fluxo Alternativo 3:** O cliente recusou o orçamento e desistiu do pedido
-    - O pedido é cancelado.
-- **Pós-condição:** O pedido vai para a fase de pagamento para a Instituição Financeira.
-- **Regras de Negócio:** (RN03) Um pedido só pode ser montado após a aprovação do pagamento.
+- **Pós-condição:** O cliente recebe o orçamento para análise.
 
-**2. Despachar Pedido (CSU05)**
+**2. Despachar Pedido (CSU07)**
 
 - **Sumário →** O pedido é despachado para a transportadora, que cuidará de levá-lo a seu destino final.
 - **Ator primário →** Consultor
@@ -114,16 +138,19 @@ Nosso sistema possui os seguintes atores:
 
 ### Instituição Financeira
 
-**1. Receber Pagamento (CSU06)**
+**1. Receber Pagamento (CSU08)**
 
-- **Sumário →** A Instituição Financeira verifica se o meio de pagamento é válido.
+- **Sumário →** Ocorre em dois momentos distintos. Em um primeiro momento a Instituição recebe uma garantia do pagamento completo e debita apenas uma entrada para o serviço ser realizado. Em um segundo momento, após a confirmação de entrega, será debitado o restante do valor.
 - **Ator Primário →** Instituição Financeira
-- ******************************************Ator Secundário → Cliente******************************************
+- ******************************************Ator Secundário →****************************************** Cliente
 - **Pré-condições:**
-    - O cliente efetuou o pagamento após aceitar o orçamento;
+    - O cliente faz uma garantia do pagamento.
 - **Fluxo Principal:**
     1. O cliente efetua o pagamento na plataforma da Instituição Financeira;
-    2. Verifica informações e aprova o pagamento.
+    2. Instituição verifica informações e aprova o pagamento.
+    3. Debita do valor total apenas uma entrada.
 - **********Fluxo Alternativo 2:********** Pagamento foi recusado
     1. O pedido é cancelado.
-- **Pós-condições:** O pedido é dado como pago e inicia-se o processo de montagem.
+- **********Fluxo Alternativo 3:********** Entrega já foi confirmada
+    1. Instituição debita o restante do valor contratado. 
+- **Pós-condições:** O pedido é dado como pago (Entrada e/ou pagamento completo).
