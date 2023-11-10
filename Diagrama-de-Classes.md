@@ -1,6 +1,6 @@
 ## Diagrama de Classes
 
-![Diagrama de classe drawio](https://github.com/Marina-Martin/ProjetoTredecim/assets/106118021/9d916dd4-035c-4aae-9d7e-ff4a0bcfd266)
+![Diagrama de classe drawio](https://github.com/Marina-Martin/ProjetoTredecim/assets/47898516/7ec55f88-88c4-4423-93c2-6cdee5f0c242)
 
 
 ## Dicionário do modelo
