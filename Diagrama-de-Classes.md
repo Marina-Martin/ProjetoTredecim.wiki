@@ -8,7 +8,9 @@
 * Cliente: Representa um cliente.
 * Pedido: Representa um pedido feito pelo cliente.
 * Consultor: Representa um consultor de pedidos.
-* Orçamento: Representa um orçamento feito por um consultor e pertencente a um determinado pedido
+* Projeto: Representa um projeto que foi criado pelo consultor, esse vêm a partir das especificações do pedido
+* 
+* Orçamento: Representa um orçamento feito por um consultor e pertencente a um determinado projeto
 
 ## Associações entre as classes
 
